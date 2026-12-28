@@ -38,7 +38,8 @@ export class AttachmentAVApi implements ICredentialType {
       url: "/v1/test",
       method: "GET",
       headers: {
-        "origin": "n8n/credential-test"
+        "origin": "n8n/credential-test",
+        "x-app": "attachmentav-n8n",
       },
     },
   };

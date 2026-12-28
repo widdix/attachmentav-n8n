@@ -12,14 +12,11 @@ export class ApiHelper {
             method,
             url: `https://eu.developer.attachmentav.com/v1${endpoint}`,
             ...options,
-        };
-
-        if (options.headers) {
-            requestOptions.headers = {
-                ...requestOptions.headers,
+            headers: {
                 ...options.headers,
-            };
-        }
+                'x-app': 'attachmentav-n8n',
+            },
+        };
 
         return this.executeFunctions.helpers.httpRequestWithAuthentication.call(
             this.executeFunctions,
