@@ -35,3 +35,11 @@ To stop the environment:
 ```bash
 docker compose down
 ```
+
+# Release
+
+1. Change version in `package.json` and `package-lock.json`.
+2. Create PR, wait for review and merge.
+3. Run `git tag vx.y.z` and `git push --tags`.
+
+The new version is published to npm automatically.
