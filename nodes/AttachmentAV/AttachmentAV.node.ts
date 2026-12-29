@@ -84,7 +84,7 @@ export class AttachmentAV implements INodeType {
                         operation: ['scanAFile'],
                     },
                 },
-                description: 'The name of the binary property containing the file to scan (max 10 MB).',
+                description: 'The name of the binary property containing the file to scan (max 25 MB).',
             },
             // URL Input for Scan a URL
             {

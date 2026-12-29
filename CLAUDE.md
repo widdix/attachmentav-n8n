@@ -30,7 +30,7 @@ Two artifacts registered through `package.json#n8n`:
 1. **`AttachmentAVApi` credential** (`credentials/AttachmentAVApi.credentials.ts`) — single `apiKey` field, injected as `x-api-key` header via `IAuthenticateGeneric`. `test` block hits `GET /v1/test` to validate credentials in the n8n UI.
 
 2. **`AttachmentAV` node** (`nodes/AttachmentAV/AttachmentAV.node.ts`) — one resource (`scan`) with two operations dispatched in `execute()`:
-   - `scanAFile` → `POST /v1/scan/sync/binary` with raw `application/octet-stream` body from an n8n binary property (default `data`, max 10 MB).
+   - `scanAFile` → `POST /v1/scan/sync/binary` with raw `application/octet-stream` body from an n8n binary property (default `data`, max 25 MB).
    - `scanAUrl` → `POST /v1/scan/sync/download` with `{ download_url }` JSON.
 
    Dispatch flow: `AttachmentAV.node.ts` → `modules/Scan/index.ts` (switch on `operation`) → `ScanAFile.ts` / `ScanAUrl.ts`. All HTTP goes through `modules/ApiHelper.ts`, which prepends the base URL `https://eu.developer.attachmentav.com/v1` and delegates to `helpers.httpRequestWithAuthentication` so the credential's auth headers are applied automatically.
