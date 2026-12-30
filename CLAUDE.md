@@ -29,17 +29,17 @@ Two artifacts registered through `package.json#n8n`:
 
 1. **`AttachmentAVApi` credential** (`credentials/AttachmentAVApi.credentials.ts`) — single `apiKey` field, injected as `x-api-key` header via `IAuthenticateGeneric`. `test` block hits `GET /v1/test` to validate credentials in the n8n UI.
 
-2. **`AttachmentAV` node** (`nodes/AttachmentAV/AttachmentAV.node.ts`) — one resource (`scan`) with two operations dispatched in `execute()`:
+2. **`AttachmentAV` node** (`nodes/AttachmentAV/AttachmentAv.node.ts`) — one resource (`scan`) with two operations dispatched in `execute()`:
    - `scanAFile` → `POST /v1/scan/sync/binary` with raw `application/octet-stream` body from an n8n binary property (default `data`, max 25 MB).
    - `scanAUrl` → `POST /v1/scan/sync/download` with `{ download_url }` JSON.
 
-   Dispatch flow: `AttachmentAV.node.ts` → `modules/Scan/index.ts` (switch on `operation`) → `ScanAFile.ts` / `ScanAUrl.ts`. All HTTP goes through `modules/ApiHelper.ts`, which prepends the base URL `https://eu.developer.attachmentav.com/v1` and delegates to `helpers.httpRequestWithAuthentication` so the credential's auth headers are applied automatically.
+   Dispatch flow: `AttachmentAv.node.ts` → `modules/Scan/index.ts` (switch on `operation`) → `ScanAFile.ts` / `ScanAUrl.ts`. All HTTP goes through `modules/ApiHelper.ts`, which prepends the base URL `https://eu.developer.attachmentav.com/v1` and delegates to `helpers.httpRequestWithAuthentication` so the credential's auth headers are applied automatically.
 
    The execute loop wraps each item in try/catch, honoring `continueOnFail()`; otherwise errors are thrown as `NodeApiError` with `itemIndex` for proper n8n error surfacing. Preserve this pattern when adding operations.
 
 ## Adding an operation
 
-1. Add an option in the `operation` property in `AttachmentAV.node.ts` (and any operation-specific parameters with matching `displayOptions.show`).
+1. Add an option in the `operation` property in `AttachmentAv.node.ts` (and any operation-specific parameters with matching `displayOptions.show`).
 2. Add a handler file under `nodes/AttachmentAV/modules/Scan/` and wire it into the switch in `modules/Scan/index.ts`.
 3. Call the API through `ApiHelper.makeRequest` so auth + base URL are handled centrally.
 4. Return `{ json, pairedItem: { item: itemIndex } }` to keep item pairing intact.

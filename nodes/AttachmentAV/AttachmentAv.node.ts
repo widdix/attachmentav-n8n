@@ -6,16 +6,20 @@ import {
     NodeConnectionTypes,
     NodeApiError,
     JsonObject,
+    UnexpectedError,
 } from 'n8n-workflow';
 
 import { ApiHelper } from './modules/ApiHelper';
 import { executeScan } from './modules/Scan/index';
 
-export class AttachmentAV implements INodeType {
+export class AttachmentAv implements INodeType {
     description: INodeTypeDescription = {
         displayName: 'AttachmentAV',
-        name: 'attachmentAV',
-        icon: 'file:attachmentAV.svg',
+        name: 'attachmentAv',
+        icon: {
+            light: 'file:attachmentAV.svg',
+            dark: 'file:attachmentAV.svg'
+        },
         group: ['transform'],
         version: 1,
         description: 'Scan your files and attachments stored in the cloud for viruses, worms, and trojans. attachmentAV detects malware in real-time.',
@@ -60,12 +64,12 @@ export class AttachmentAV implements INodeType {
                     {
                         name: 'Scan a File',
                         value: 'scanAFile',
-                        action: 'Scan a File for Viruses/Malware',
+                        action: 'Scan a file for viruses malware',
                     },
                     {
                         name: 'Scan a URL',
                         value: 'scanAUrl',
-                        action: 'Scan a URL for Viruses/Malware',
+                        action: 'Scan a url for viruses malware',
                     },
                 ],
                 default: 'scanAFile',
@@ -84,7 +88,7 @@ export class AttachmentAV implements INodeType {
                         operation: ['scanAFile'],
                     },
                 },
-                description: 'The name of the binary property containing the file to scan (max 25 MB).',
+                description: 'The name of the binary property containing the file to scan (max 25 MB)',
             },
             // URL Input for Scan a URL
             {
@@ -99,9 +103,10 @@ export class AttachmentAV implements INodeType {
                         operation: ['scanAUrl'],
                     },
                 },
-                description: 'URL of the file to download and scan for viruses.',
+                description: 'URL of the file to download and scan for viruses',
             },
         ],
+		usableAsTool: true,
     };
 
     async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
@@ -117,7 +122,7 @@ export class AttachmentAV implements INodeType {
                 if (resource === 'scan') {
                     result = await executeScan(this, apiHelper, i, operation);
                 } else {
-                    throw new Error(`Unknown resource: ${resource}`);
+                    throw new UnexpectedError(`Unknown resource: ${resource}`);
                 }
                 returnData.push(result);
             } catch (error) {

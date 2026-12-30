@@ -1,8 +1,9 @@
 import { IExecuteFunctions, INodeExecutionData } from 'n8n-workflow';
+import type { ApiHelper } from '../ApiHelper';
 
 export async function executeScanAFile(
     executeFunctions: IExecuteFunctions,
-    apiHelper: any,
+    apiHelper: ApiHelper,
     itemIndex: number
 ): Promise<INodeExecutionData> {
     const item = executeFunctions.getInputData()[itemIndex];
