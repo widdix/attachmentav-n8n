@@ -1,14 +1,14 @@
-import { IExecuteFunctions } from 'n8n-workflow';
+import type { IDataObject, IExecuteFunctions, IHttpRequestMethods, IHttpRequestOptions } from 'n8n-workflow';
 
 export class ApiHelper {
     constructor(private executeFunctions: IExecuteFunctions) { }
 
     async makeRequest(
-        method: string,
+        method: IHttpRequestMethods,
         endpoint: string,
-        options: any = {},
-    ): Promise<any> {
-        const requestOptions: any = {
+        options: Omit<IHttpRequestOptions, 'method' | 'url'> = {},
+    ): Promise<IDataObject> {
+        const requestOptions: IHttpRequestOptions = {
             method,
             url: `https://eu.developer.attachmentav.com/v1${endpoint}`,
             ...options,

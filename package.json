@@ -1,6 +1,6 @@
 {
   "name": "@attachmentav/n8n-nodes-attachmentav",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "This is official node for interacting with APIs from attachmentav.com",
   "keywords": [
     "attachmentAV",
@@ -19,8 +19,7 @@
     "email": "michael@widdix.de"
   },
   "files": [
-    "dist",
-    "credentials"
+    "dist"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
@@ -28,12 +27,15 @@
       "dist/credentials/AttachmentAVApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/AttachmentAV/AttachmentAV.node.js"
+      "dist/nodes/AttachmentAV/AttachmentAv.node.js"
     ]
   },
   "devDependencies": {
+    "@n8n/node-cli": "*",
     "@types/node": "25.9.9",
+    "eslint": "9.32.0",
     "gulp": "5.0.1",
+    "prettier": "3.6.2",
     "typescript": "5.9.3"
   },
   "peerDependencies": {
@@ -44,9 +46,7 @@
   "scripts": {
     "build": "tsc && gulp build:icons",
     "dev": "tsc --watch",
-    "format": "prettier --write ."
-  },
-  "overrides": {
-    "zod": "^4.6.6"
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix"
   }
 }
